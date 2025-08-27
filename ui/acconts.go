@@ -16,17 +16,15 @@ import (
 func createAccountsTab(a *app.App) fyne.CanvasObject {
 	var accounts []models.Account
 	
-	list := widget.NewList(
+		list := widget.NewList(
 		func() int {
 			return len(accounts)
 		},
 		func() fyne.CanvasObject {
-			return container.NewBorder(
-				nil,
-				nil,
-				widget.NewLabel("Account Name"),
+			return container.NewHBox(
+				widget.NewLabel("Account Name Placeholder"),
 				container.NewHBox(
-					widget.NewLabel("Balance"),
+					widget.NewLabel("Balance Placeholder"),
 					widget.NewButton("Edit Limits", nil),
 				),
 			)
@@ -35,9 +33,9 @@ func createAccountsTab(a *app.App) fyne.CanvasObject {
 			acc := accounts[i]
 			c := o.(*fyne.Container)
 			// Left side: Account Name
-			c.Objects[1].(*widget.Label).SetText(fmt.Sprintf("%s (%s)", acc.Name, acc.Currency))
+			c.Objects[0].(*widget.Label).SetText(fmt.Sprintf("%s (%s)", acc.Name, acc.Currency))
 			// Right side: Balance and button
-			hbox := c.Objects[0].(*fyne.Container)
+			hbox := c.Objects[1].(*fyne.Container)
 			hbox.Objects[0].(*widget.Label).SetText(fmt.Sprintf("Balance: %.2f", acc.Balance))
 			editBtn := hbox.Objects[1].(*widget.Button)
 			editBtn.OnTapped = func() {
@@ -96,8 +94,14 @@ func showCreateAccountDialog(a *app.App) {
 		dailyLimit, _ := strconv.ParseFloat(dailyLimitEntry.Text, 64)
 		monthlyLimit, _ := strconv.ParseFloat(monthlyLimitEntry.Text, 64)
 		
+		// Check if user is logged in before creating account
+		if a.LoggedInUser == nil {
+			dialog.ShowError(fmt.Errorf("user not logged in"), a.MainWindow)
+			return
+		}
+
 		account := &models.Account{
-			UserID:       a.LoggedInUser.ID, // Or a selected user ID
+			UserID:       a.LoggedInUser.ID,
 			Name:         nameEntry.Text,
 			Currency:     currencyEntry.Text,
 			Balance:      balance,

@@ -4,6 +4,7 @@ package ui
 import (
 	"balance/app"
 	"balance/auth"
+	"fmt"
 
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/container"
@@ -74,6 +75,13 @@ func showRegistrationDialog(a *app.App, parent fyne.Window) {
 		if !ok {
 			return
 		}
+		
+		// Validate input
+		if usernameEntry.Text == "" || passwordEntry.Text == "" {
+			dialog.ShowError(fmt.Errorf("username and password cannot be empty"), parent)
+			return
+		}
+		
 		// Register the new user with default 'user' role
 		_, err := auth.RegisterUser(a.UserRepo, usernameEntry.Text, passwordEntry.Text, "user")
 		if err != nil {

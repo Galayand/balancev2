@@ -19,8 +19,8 @@ func ShowMainWindow(a *app.App) {
 		container.NewTabItemWithIcon("Transactions", theme.ListIcon(), createTransactionsTab(a)),
 	)
 
-	// Admin-only tabs
-	if a.LoggedInUser.Role == "admin" {
+	// Admin-only tabs - add nil check to prevent crashes
+	if a.LoggedInUser != nil && a.LoggedInUser.Role == "admin" {
 		tabs.Append(container.NewTabItemWithIcon("Manage Accounts", theme.StorageIcon(), createAccountsTab(a)))
 		tabs.Append(container.NewTabItemWithIcon("User Management", theme.AccountIcon(), createUserManagementTab(a)))
 	}

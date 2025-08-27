@@ -34,6 +34,7 @@ func NewApp(database *sql.DB) *App {
 		UserRepo:        db.NewUserRepository(database),
 		AccountRepo:     db.NewAccountRepository(database),
 		TransactionRepo: db.NewTransactionRepository(database),
+		LoggedInUser:    nil, // Initialize as nil
 		RefreshTriggers: make(map[string]func()),
 	}
 }
