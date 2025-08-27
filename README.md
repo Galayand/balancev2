@@ -1,4 +1,4 @@
-# BalanceV2 - Personal Finance Management Application
+# BalanceV2 - Finance Management Application
 
 A modern, cross-platform personal finance management application built with Go and Fyne GUI framework. Manage your accounts, track transactions, and monitor your financial health with an intuitive desktop interface.
 
